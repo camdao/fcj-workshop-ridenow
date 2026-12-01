@@ -1,4 +1,3 @@
-
 ---
 title : "Introduction: RideNow Architecture on AWS"
 date : 2024-01-01
@@ -7,7 +6,7 @@ chapter : false
 pre : " <b> 5.1. </b> "
 ---
 
-# 5.1. Introduction – Building a Production Infrastructure for RideNow on AWS
+## 5.1. Introduction – Building a Production Infrastructure for RideNow on AWS
 
 ## 5.1.1. Overview
 

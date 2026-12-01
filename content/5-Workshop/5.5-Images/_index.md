@@ -6,7 +6,7 @@ chapter : false
 pre : " <b> 5.5. </b> "
 ---
 
-# PART 5.5 – DEPLOYING CONTAINER IMAGES ON AMAZON ECR
+## PART 5.5 – DEPLOYING CONTAINER IMAGES ON AMAZON ECR
 
 ## 1. Introduction to Amazon ECR
 

@@ -1,9 +1,9 @@
 ---
 title : "OIDC Provider và IAM Roles for Service Accounts (IRSA)"
 date : 2024-01-01
-weight : 2
+weight : 3
 chapter : false
-pre : " <b> 5.8.2. </b> "
+pre : " <b> 5.8.3. </b> "
 ---
 
 Trong phần này chúng ta sẽ thực hiện các phần gồm:

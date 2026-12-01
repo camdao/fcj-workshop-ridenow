@@ -7,17 +7,17 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Thị Phương Anh
+&emsp; **Họ và tên:** Lương Cẩm Đào
 
-&emsp; **Số điện thoại:** 0987092395
+&emsp; **Số điện thoại:** 0794699839
 
-&emsp; **Email:** alixblu3011@gmail.com
+&emsp; **Email:** luongcamdao@gmail.com
 
-&emsp; **Trường:** Đại học Sài Gòn
+&emsp; **Trường:** Saigon University
 
 &emsp; **Ngành:** Công nghệ thông tin
 
-&emsp; **Lớp:** DCT1225
+&emsp; **Lớp:** AWS082025
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 12/10/2026 đến ngày 05/12/2026
 
-![Ảnh đại diện của Phương Anh](/fcj-workshop-ridenow/images/phuonganh_avatar.jpg)
+![Ảnh đại diện của bạn](/images/avatarcamdao.png)
 
 ### Nội dung báo cáo
 

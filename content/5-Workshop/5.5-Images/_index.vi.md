@@ -6,7 +6,7 @@ chapter : false
 pre : " <b> 5.5. </b> "
 ---
 
-# PHẦN 5.5 – TRIỂN KHAI CONTAINER IMAGE TRÊN AMAZON ECR
+## PHẦN 5.5 – TRIỂN KHAI CONTAINER IMAGE TRÊN AMAZON ECR
 
 ## 1. Giới thiệu Amazon ECR
 

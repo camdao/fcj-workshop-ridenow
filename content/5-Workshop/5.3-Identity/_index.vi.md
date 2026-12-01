@@ -6,7 +6,7 @@ chapter : false
 pre : " <b> 5.3. </b> "
 ---
 
-# PHẦN 01. CẤU HÌNH IAM TRÊN AWS CONSOLE
+## PHẦN 01. CẤU HÌNH IAM TRÊN AWS CONSOLE
 ## 1. Giới thiệu IAM
 Đầu tiên, em sẽ tiến hành cấu hình IAM trên AWS Console để chuẩn bị các quyền truy cập cần thiết cho hệ thống RideNow.
 IAM là viết tắt của Identity and Access Management, đây là dịch vụ của AWS dùng để quản lý danh tính và phân quyền truy cập vào các tài nguyên AWS.

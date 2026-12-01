@@ -6,7 +6,7 @@ chapter : false
 pre : " <b> 5.3. </b> "
 ---
 
-# PART 01. CONFIGURING IAM ON AWS CONSOLE
+## PART 01. CONFIGURING IAM ON AWS CONSOLE
 ## 1. Introduction to IAM
 First, I will configure IAM on the AWS Console to prepare the access permissions required for the RideNow system.
 IAM stands for Identity and Access Management, an AWS service for managing identities and controlling access to AWS resources.
