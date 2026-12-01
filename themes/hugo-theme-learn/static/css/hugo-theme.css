@@ -269,3 +269,14 @@ figcaption h4 {
 .is-sticky #top-bar {
   box-shadow: -1px 2px 5px 1px rgba(0, 0, 0, 0.1);
 }
+
+/* Menu depth control: Hide third-level and deeper menu items by default */
+#sidebar ul.topics ul ul {
+  display: none !important;
+}
+
+/* Show third-level menu items only when their direct parent li has parent or active class */
+#sidebar ul.topics ul li.parent > ul,
+#sidebar ul.topics ul li.active > ul {
+  display: block !important;
+}
