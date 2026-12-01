@@ -8,31 +8,32 @@ pre: " <b> 1.7. </b> "
 
 ### Mục tiêu tuần 7:
 
-* Host frontend trên S3 và CloudFront và thiết lập cách triển khai nó.
-* Làm cho môi trường dễ xóa và dựng lại.
-* Biến những gì đã dựng thành các guide từng bước trên console và giao phần cho cả nhóm.
+* Thực hành theo tài liệu đã viết để kiểm tra tính chính xác.
+* Phát hiện lỗi trong các bước hướng dẫn.
+* Sửa lỗi CloudFormation và cập nhật nội dung liên quan.
+* Đảm bảo tài liệu có thể được thực hiện từ đầu đến cuối.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Tạo S3 bucket riêng tư, origin access control và CloudFront distribution. <br> - Định tuyến `/api/*` và `/live*` tới load balancer. | 23/11/2026 | 23/11/2026 | [Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html) |
-| 3 | - Thiết lập quy trình publish với nhà cung cấp danh tính OIDC của IAM và trust policy giới hạn ở môi trường prod. <br> - Cấu hình role để publish không cần access key. <br> - Thử publish và rollback. | 24/11/2026 | 24/11/2026 | [IAM OIDC identity providers](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html) |
-| 4 | - Viết thứ tự xóa tài nguyên và thử trên một môi trường đầy đủ. <br> - Dựng lại toàn bộ từ đầu để chứng minh các bước lặp lại được. | 25/11/2026 | 25/11/2026 | |
-| 5 | - Viết tám guide trên console, mỗi tầng một guide, từ các template CloudFormation của mình. <br> - Giao guide: Nhi lo IAM, network và ECR, Hào lo data, Thuận lo messaging, Đào lo EKS cluster và add-ons. | 26/11/2026 | 26/11/2026 | [AWS CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) |
-| 6 | - Viết script kiểm tra guide để lỗi lộ ra sớm. <br> - Trả lời những câu hỏi đầu tiên của các bạn khi bắt đầu viết trang của mình. | 27/11/2026 | 27/11/2026 | |
+| 2 | - Tạo AWS account mới để test workshop từ đầu. <br> - Thực hiện theo đúng các bước trong phần chuẩn bị. <br> - Ghi lại các bước gặp vấn đề hoặc không rõ ràng. | 23/11/2026 | 23/11/2026 | [Creating Your First AWS Account](https://cloudjourney.awsfcaj.com/1-explore/1.1-account/) <br> [Managing Costs with AWS Budgets](https://cloudjourney.awsfcaj.com/1-explore/1.2-budgets/) |
+| 3 | - Thực hiện triển khai VPC và networking theo hướng dẫn. <br> - Phát hiện lỗi trong CloudFormation templates. <br> - Sửa lỗi và cập nhật tài liệu tương ứng. | 24/11/2026 | 24/11/2026 | [Infrastructure as Code with CloudFormation](https://cloudjourney.awsfcaj.com/3-devops/3.9-cloudformation/) <br> [CloudFormation Troubleshooting](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html) |
+| 4 | - Tiếp tục test các bước triển khai database và messaging. <br> - Phát hiện các bước thiếu hoặc không rõ ràng. <br> - Cập nhật và bổ sung hướng dẫn chi tiết hơn. | 25/11/2026 | 25/11/2026 | [Database High Availability](https://cloudjourney.awsfcaj.com/4-reliability/4.6-ebs-ha/) |
+| 5 | - Test triển khai EKS cluster và các services. <br> - Sửa các lỗi về configuration và dependencies. <br> - Cập nhật CloudFormation templates với các fixes. | 26/11/2026 | 26/11/2026 | [CI/CD for EKS Applications](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.3-cicd/) |
+| 6 | - Review toàn bộ các thay đổi đã thực hiện trong tuần. <br> - Chạy lại một lần nữa để verify các fixes. <br> - Tổng hợp danh sách các issues đã resolved. | 27/11/2026 | 27/11/2026 | [Advanced Monitoring with CloudWatch](https://cloudjourney.awsfcaj.com/3-devops/3.2-cloudwatch-advanced/) |
 
 ### Kết quả tuần 7:
 
 &emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Site mở được qua CloudFront ngay lần đầu sau khi mình sửa origin path.
+<br>&emsp;&emsp;○ Việc test trên account mới giúp phát hiện nhiều giả định không rõ ràng trong tài liệu.
 
 &emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ Quy trình publish xác thực với nhà cung cấp danh tính OIDC của IAM và assume role giới hạn ở môi trường prod. Không cần key. Mình thích cảm giác gọn gàng đó.
+<br>&emsp;&emsp;○ Đã phát hiện và sửa 5 lỗi trong CloudFormation templates liên quan đến VPC và networking.
 
 &emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Lần xóa đầu tiên còn sót một load balancer nên không xóa được VPC. Mình sửa thứ tự và ghi chú in đậm.
+<br>&emsp;&emsp;○ Nhiều bước trong phần database cần được giải thích rõ hơn, đã cập nhật tài liệu.
 
 &emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ Ai cũng có phần guide rõ ràng. Chia theo tầng giúp dễ nói ai sở hữu phần nào.
+<br>&emsp;&emsp;○ EKS deployment gặp nhiều issues nhất, đã fix và document lại carefully.
 
 &emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ Script đã bắt được vài tên bị thiếu trong các bản nháp đầu.
+<br>&emsp;&emsp;○ Workshop có thể được thực hiện từ đầu đến cuối thành công. Sẵn sàng hoàn thiện trong tuần cuối.

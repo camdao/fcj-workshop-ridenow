@@ -8,31 +8,32 @@ pre: " <b> 1.6. </b> "
 
 ### Mục tiêu tuần 6:
 
-* Tạo cluster EKS trên Fargate và chuẩn bị sẵn sàng nhận traffic thật.
-* Chỉ cấp cho mỗi workload đúng những quyền nó cần.
-* Triển khai bảy service và public ra ngoài qua một load balancer.
+* Viết tiếp các hướng dẫn triển khai cho các services.
+* Bổ sung cấu hình và giải thích các dịch vụ AWS.
+* Đối chiếu nội dung Workshop với kiến trúc thực tế.
+* Đảm bảo tính nhất quán và đầy đủ của tài liệu.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Tạo cluster, KMS key để mã hóa secret và ba Fargate profile. <br> - Kết nối tới cluster và kiểm tra những gì chạy mặc định. | 16/11/2026 | 16/11/2026 | [Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html) |
-| 3 | - Patch dịch vụ DNS nội bộ của cluster để chạy trên Fargate. <br> - Tạo nhà cung cấp danh tính OIDC của IAM và IAM role cho service account trong namespace ridenow. | 17/11/2026 | 17/11/2026 | [IAM roles for service accounts](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) |
-| 4 | - Cài controller để tạo Application Load Balancer từ cluster. <br> - Cài operator để đồng bộ giá trị từ Secrets Manager vào cluster. <br> - Mở rule security group cho cổng database 5432 và cổng cache 6379. | 18/11/2026 | 18/11/2026 | [Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html) |
-| 5 | - Triển khai bảy service bằng manifest và kiểm tra pod. <br> - Sửa các pod bị Pending hoặc crash. | 19/11/2026 | 19/11/2026 | |
-| 6 | - Tạo Ingress, chờ ALB và chạy API test qua nó. <br> - Ghi lại mọi lệnh đã chạy được, theo đúng thứ tự. | 20/11/2026 | 20/11/2026 | |
+| 2 | - Viết hướng dẫn triển khai Amazon EKS cluster. <br> - Thêm hướng dẫn cấu hình Fargate profiles. <br> - Giải thích các khái niệm về Kubernetes và EKS. | 16/11/2026 | 16/11/2026 | [Getting Started with Amazon EKS](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.1-intro/) <br> [Infrastructure as Code with EKS Blueprints](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.2-blueprints/) |
+| 3 | - Viết hướng dẫn triển khai RDS databases. <br> - Bổ sung cấu hình về backup, monitoring, và security. <br> - Giải thích về Multi-AZ và encryption at rest. | 17/11/2026 | 17/11/2026 | [Database Essentials with RDS](https://cloudjourney.awsfcaj.com/1-explore/1.10-rds/) <br> [Data Protection with AWS Backup](https://cloudjourney.awsfcaj.com/4-reliability/4.1-backup/) |
+| 4 | - Viết hướng dẫn cấu hình ElastiCache và messaging services. <br> - Thêm giải thích về SNS/SQS message flow. <br> - Bổ sung diagrams minh họa kiến trúc messaging. | 18/11/2026 | 18/11/2026 | [Messaging Systems with SQS and SNS](https://cloudjourney.awsfcaj.com/4-reliability/4.4-sqs-sns/) <br> [Event-Driven Architecture](https://cloudjourney.awsfcaj.com/7-serverless/7.1-devax/7.1.5-event-driven/) |
+| 5 | - Đối chiếu nội dung Workshop với kiến trúc đã triển khai thực tế. <br> - Kiểm tra tính chính xác của các bước hướng dẫn. <br> - Sửa các inconsistencies giữa tài liệu và implementation. | 19/11/2026 | 19/11/2026 | [Infrastructure as Code Workshop Series](https://cloudjourney.awsfcaj.com/3-devops/3.11-iac/) |
+| 6 | - Review toàn bộ nội dung đã viết trong tuần. <br> - Cải thiện phần giải thích và thêm context. <br> - Chuẩn bị danh sách tasks cho tuần kiểm thử. | 20/11/2026 | 20/11/2026 | |
 
 ### Kết quả tuần 6:
 
 &emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Tạo xong cluster. Control plane mất khoảng mười phút và mình ngồi nhìn màn hình gần hết thời gian đó.
+<br>&emsp;&emsp;○ Hướng dẫn triển khai EKS đã hoàn thành với các bước chi tiết và dễ hiểu.
 
 &emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ Dịch vụ DNS nội bộ của cluster cứ Pending cho tới khi mình patch cho Fargate. Mình mất nửa ngày mới tìm ra.
+<br>&emsp;&emsp;○ Phần hướng dẫn RDS rất chi tiết với các best practices về security và high availability.
 
 &emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Load balancer controller và secrets operator đã chạy. Mình học được rằng IAM role phải tồn tại trước khi cài các operator.
+<br>&emsp;&emsp;○ Messaging architecture được giải thích rõ ràng với diagrams minh họa message flow.
 
 &emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ Ban đầu pod không đọc được secret của database. Nguyên nhân là thiếu một rule security group và sai tên service account.
+<br>&emsp;&emsp;○ Đã phát hiện và sửa nhiều chỗ không khớp giữa tài liệu và kiến trúc thực tế.
 
 &emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ API test chạy qua ALB thành công. Mình mừng, rồi lập tức nghĩ đến hóa đơn và viết ghi chú dọn dẹp.
+<br>&emsp;&emsp;○ Nội dung Workshop đã phát triển đáng kể và sẵn sàng cho giai đoạn kiểm thử.

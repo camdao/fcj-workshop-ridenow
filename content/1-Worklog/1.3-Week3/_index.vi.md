@@ -8,31 +8,32 @@ pre: " <b> 1.3. </b> "
 
 ### Mục tiêu tuần 3:
 
-* Thiết kế phần code để năm người làm song song mà không giẫm chân nhau.
-* Thống nhất API contract, sự kiện và quyền sở hữu database.
-* Chạy được cả hệ thống trên một máy trước khi đụng tới cloud.
+* Phân tích các dịch vụ AWS cần sử dụng cho dự án.
+* Tìm hiểu cấu trúc và cách viết CloudFormation templates.
+* Triển khai thử các tài nguyên hạ tầng trên AWS.
+* Chuẩn bị môi trường để triển khai hệ thống.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Dựng cấu trúc repository, quy tắc nhánh và thói quen tạo pull request. <br> - Viết hướng dẫn ngắn về cách tổ chức một service. | 26/10/2026 | 26/10/2026 | |
-| 3 | - Viết API contract cho từng service để frontend và các service khác biết cần mong đợi gì. <br> - Định nghĩa tên sự kiện và dữ liệu mà mỗi sự kiện mang theo. | 27/10/2026 | 27/10/2026 | |
-| 4 | - Vẽ schema database cho từng service và gom vào một file DBML. <br> - Rà soát schema cùng từng bạn. | 28/10/2026 | 28/10/2026 | [DBML](https://dbml.dbdiagram.io/docs/) |
-| 5 | - Viết cấu hình Docker Compose: PostgreSQL cho từng service, Valkey và LocalStack để giả lập SNS, SQS. <br> - Giúp các bạn chạy được service của mình trong container. | 29/10/2026 | 29/10/2026 | [Docker Compose](https://docs.docker.com/compose/) <br> [LocalStack](https://docs.localstack.cloud/) |
-| 6 | - Review các pull request đầu tiên. <br> - Chạy toàn bộ hệ thống ở máy local lần đầu và ghi lại những chỗ lỗi. | 30/10/2026 | 30/10/2026 | |
+| 2 | - Phân tích và lập danh sách các dịch vụ AWS cần sử dụng. <br> - Nghiên cứu về VPC, Subnet, Security Groups, NAT Gateway. <br> - Xác định cấu trúc mạng cho hệ thống. | 26/10/2026 | 26/10/2026 | [Networking Essentials with VPC](https://cloudjourney.awsfcaj.com/1-explore/1.5-vpc/) <br> [Networking on AWS Workshop](https://cloudjourney.awsfcaj.com/1-explore/1.19-networking/) |
+| 3 | - Tìm hiểu cơ bản về CloudFormation: template structure, resources, parameters. <br> - Đọc tài liệu về CloudFormation best practices. <br> - Nghiên cứu các ví dụ template mẫu. | 27/10/2026 | 27/10/2026 | [Infrastructure as Code with CloudFormation](https://cloudjourney.awsfcaj.com/3-devops/3.9-cloudformation/) <br> [Infrastructure as Code Workshop Series](https://cloudjourney.awsfcaj.com/3-devops/3.11-iac/) |
+| 4 | - Viết CloudFormation template đầu tiên cho VPC và networking. <br> - Triển khai thử trên AWS console. <br> - Debug và xử lý các lỗi khi tạo stack. | 28/10/2026 | 28/10/2026 | [AWS CDK Essentials](https://cloudjourney.awsfcaj.com/3-devops/3.10-cdk/) |
+| 5 | - Tiếp tục triển khai các tài nguyên: IAM roles, ECR repositories. <br> - Test kết nối giữa các tài nguyên. <br> - Ghi chú lại các vấn đề gặp phải và cách xử lý. | 29/10/2026 | 29/10/2026 | [Instance Profiling with IAM Roles](https://cloudjourney.awsfcaj.com/1-explore/1.7-iam-role/) <br> [Containerization with Docker](https://cloudjourney.awsfcaj.com/5-performance/5.1-docker/) |
+| 6 | - Review và tối ưu các CloudFormation templates đã viết. <br> - Thử xóa và tạo lại stack để đảm bảo tính ổn định. <br> - Lập kế hoạch chi tiết cho việc triển khai các stacks còn lại. | 30/10/2026 | 30/10/2026 | [CloudFormation Best Practices](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/best-practices.html) |
 
 ### Kết quả tuần 3:
 
 &emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Quy tắc nhánh đơn giản và pull request nhỏ. Nhờ vậy sau này đỡ đau đầu khi merge rất nhiều.
+<br>&emsp;&emsp;○ Đã xác định đầy đủ các dịch vụ AWS cần thiết và thiết kế cấu trúc mạng chi tiết.
 
 &emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ Các contract là tài liệu hữu ích nhất tuần, vì các bạn có thể làm mà không phải chờ nhau.
+<br>&emsp;&emsp;○ Hiểu rõ cấu trúc CloudFormation template và cách định nghĩa resources.
 
 &emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Một file schema cho mọi database. Ngồi rà từng người mất cả ngày, nhưng bắt được hai service định đọc thẳng bảng của nhau.
+<br>&emsp;&emsp;○ Template VPC đầu tiên triển khai thành công sau vài lần debug và sửa lỗi.
 
 &emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ LocalStack cho phép thử luồng sự kiện mà không tốn đồng nào trên AWS.
+<br>&emsp;&emsp;○ Các tài nguyên cơ bản đã được tạo và kết nối thành công với nhau.
 
 &emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ Lần chạy local đầy đủ đầu tiên. Ba service không khởi động được do sai biến môi trường. Cả nhóm sửa xong trước giờ nghỉ trưa và ghi lại tên các biến để dùng cho các guide.
+<br>&emsp;&emsp;○ CloudFormation templates đã được tối ưu và có thể tái sử dụng. Sẵn sàng triển khai các stacks phức tạp hơn.

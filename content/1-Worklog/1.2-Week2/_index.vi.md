@@ -8,32 +8,32 @@ pre: " <b> 1.2. </b> "
 
 ### Mục tiêu tuần 2:
 
-* Biến ý tưởng RideNow thành bản yêu cầu bằng văn bản mà cả nhóm đồng ý.
-* Quyết định ranh giới giữa các service và dữ liệu mà mỗi service sở hữu.
-* Phác thảo kiến trúc đầu tiên trên AWS và chọn cách chạy các service.
-* Chia việc cho năm người.
+* Tìm hiểu nghiệp vụ và chức năng hệ thống RideNow.
+* Đọc và phân tích tài liệu kiến trúc.
+* Tham gia họp nhóm, trao đổi phương án thiết kế.
+* Tham gia xây dựng kiến trúc tổng thể của hệ thống.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Viết danh sách đầu tiên về những gì hành khách, tài xế và admin cần làm được. <br> - Cắt gọn xuống phiên bản có thể làm kịp trong thời gian cho phép. | 19/10/2026 | 19/10/2026 | |
-| 3 | - Tách hệ thống thành bảy service: user, driver, trip, payment, matching, notification và một realtime gateway. <br> - Quyết định mỗi service sở hữu một database riêng. | 20/10/2026 | 20/10/2026 | [Microservices on AWS](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html) |
-| 4 | - Xác định cuộc gọi nào phải là HTTP đồng bộ, việc nào nên là sự kiện. <br> - Viết quy tắc đơn giản để áp dụng và danh sách các sự kiện. | 21/10/2026 | 21/10/2026 | [Amazon SNS](https://docs.aws.amazon.com/sns/latest/dg/welcome.html) <br> [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html) |
-| 5 | - So sánh các cách chạy container (EC2, Fargate, EKS) và chọn EKS trên Fargate. <br> - Vẽ sơ đồ kiến trúc đầu tiên gồm VPC, private subnet, RDS, cache và load balancer. | 22/10/2026 | 22/10/2026 | [Amazon EKS on AWS Fargate](https://docs.aws.amazon.com/eks/latest/userguide/fargate.html) |
-| 6 | - Chia việc: các bạn viết service, mình phụ trách phần cloud và điều phối. <br> - Viết kế hoạch tám tuần và xem lại cùng mentor. | 23/10/2026 | 23/10/2026 | |
+| 2 | - Đọc tài liệu nghiệp vụ về hệ thống gọi xe RideNow. <br> - Phân tích các actors: khách hàng, tài xế, admin. <br> - Tìm hiểu các use cases chính của hệ thống. | 19/10/2026 | 19/10/2026 | [Microservices Patterns](https://microservices.io/patterns/index.html) <br> [Building Microservices](https://cloudjourney.awsfcaj.com/7-serverless/7.1-devax/7.1.3-microservices/) |
+| 3 | - Đọc tài liệu kiến trúc microservices. <br> - Nghiên cứu các services của hệ thống: user, driver, trip, payment, matching, notification. <br> - Phân tích mối quan hệ giữa các services. | 20/10/2026 | 20/10/2026 | [Event-Driven Architecture](https://cloudjourney.awsfcaj.com/7-serverless/7.1-devax/7.1.5-event-driven/) <br> [Messaging Systems with SQS and SNS](https://cloudjourney.awsfcaj.com/4-reliability/4.4-sqs-sns/) |
+| 4 | - Tham gia họp nhóm để trao đổi về kiến trúc hệ thống. <br> - Thảo luận về phương án triển khai trên AWS. <br> - Đề xuất các dịch vụ AWS phù hợp cho từng thành phần. | 21/10/2026 | 21/10/2026 | [Building Highly Available Web Applications](https://cloudjourney.awsfcaj.com/1-explore/1.23-ha-web/) <br> [AWS Architecture Center](https://aws.amazon.com/architecture/) |
+| 5 | - Vẽ sơ đồ kiến trúc tổng thể của hệ thống. <br> - Xác định các thành phần cần triển khai: VPC, EKS, RDS, ElastiCache, SNS/SQS. <br> - Nghiên cứu về EKS Fargate cho container orchestration. | 22/10/2026 | 22/10/2026 | [Getting Started with Amazon EKS](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.1-intro/) <br> [Container Orchestration with ECS](https://cloudjourney.awsfcaj.com/8-containers/8.2-ecs/8.2.1-ecs-fargate/) |
+| 6 | - Hoàn thiện tài liệu kiến trúc chi tiết. <br> - Review và điều chỉnh thiết kế dựa trên góp ý của team. <br> - Lên kế hoạch triển khai cho các tuần tiếp theo. | 23/10/2026 | 23/10/2026 | [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/) |
 
 ### Kết quả tuần 2:
 
 &emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Danh sách yêu cầu đầu tiên quá lớn. Cắt bớt tính năng khó hơn mình nghĩ nhiều so với việc viết ra chúng.
+<br>&emsp;&emsp;○ Hiểu rõ nghiệp vụ của hệ thống gọi xe và các chức năng chính cần triển khai.
 
 &emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ Bảy service, mỗi service một database. Nghe thì nhiều cho năm người, nhưng mỗi service đều nhỏ.
+<br>&emsp;&emsp;○ Nắm được kiến trúc microservices và cách các services tương tác với nhau.
 
 &emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Có một quy tắc ai cũng nhớ được: nếu bên gọi cần câu trả lời để đi tiếp thì gọi HTTP, còn nếu chỉ là một việc vừa xảy ra và bên khác có thể phản ứng sau thì phát sự kiện.
+<br>&emsp;&emsp;○ Các cuộc họp nhóm rất hiệu quả, team đã thống nhất được phương hướng triển khai trên AWS.
 
 &emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ Chọn EKS trên Fargate để không ai phải vá server. Mình biết đây sẽ là phần khó nhất với mình, nhưng cũng là phần học được nhiều nhất.
+<br>&emsp;&emsp;○ Hoàn thành sơ đồ kiến trúc tổng thể với đầy đủ các thành phần AWS cần thiết.
 
 &emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ Cuối ngày ai cũng biết phần việc của mình. Mentor nhắc cả nhóm nghĩ đến chi phí từ sớm nên mình thêm việc đó vào danh sách.
+<br>&emsp;&emsp;○ Tài liệu kiến trúc đã được hoàn thiện và được team thống nhất. Sẵn sàng bắt đầu triển khai hạ tầng AWS.
