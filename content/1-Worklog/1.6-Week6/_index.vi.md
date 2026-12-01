@@ -8,32 +8,32 @@ pre: " <b> 1.6. </b> "
 
 ### Mục tiêu tuần 6:
 
-* Viết tiếp các hướng dẫn triển khai cho các services.
-* Bổ sung cấu hình và giải thích các dịch vụ AWS.
-* Đối chiếu nội dung Workshop với kiến trúc thực tế.
-* Đảm bảo tính nhất quán và đầy đủ của tài liệu.
+* Viết nội dung Workshop phần EKS Cluster trên Fargate (5.8).
+* Hướng dẫn tạo KMS key, EKS cluster và Fargate profiles.
+* Viết hướng dẫn cấu hình OIDC Provider và IAM Roles for Service Accounts.
+* Thêm screenshots và giải thích chi tiết các bước triển khai.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Viết hướng dẫn triển khai Amazon EKS cluster. <br> - Thêm hướng dẫn cấu hình Fargate profiles. <br> - Giải thích các khái niệm về Kubernetes và EKS. | 16/11/2026 | 16/11/2026 | [Getting Started with Amazon EKS](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.1-intro/) <br> [Infrastructure as Code with EKS Blueprints](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.2-blueprints/) |
-| 3 | - Viết hướng dẫn triển khai RDS databases. <br> - Bổ sung cấu hình về backup, monitoring, và security. <br> - Giải thích về Multi-AZ và encryption at rest. | 17/11/2026 | 17/11/2026 | [Database Essentials with RDS](https://cloudjourney.awsfcaj.com/1-explore/1.10-rds/) <br> [Data Protection with AWS Backup](https://cloudjourney.awsfcaj.com/4-reliability/4.1-backup/) |
-| 4 | - Viết hướng dẫn cấu hình ElastiCache và messaging services. <br> - Thêm giải thích về SNS/SQS message flow. <br> - Bổ sung diagrams minh họa kiến trúc messaging. | 18/11/2026 | 18/11/2026 | [Messaging Systems with SQS and SNS](https://cloudjourney.awsfcaj.com/4-reliability/4.4-sqs-sns/) <br> [Event-Driven Architecture](https://cloudjourney.awsfcaj.com/7-serverless/7.1-devax/7.1.5-event-driven/) |
-| 5 | - Đối chiếu nội dung Workshop với kiến trúc đã triển khai thực tế. <br> - Kiểm tra tính chính xác của các bước hướng dẫn. <br> - Sửa các inconsistencies giữa tài liệu và implementation. | 19/11/2026 | 19/11/2026 | [Infrastructure as Code Workshop Series](https://cloudjourney.awsfcaj.com/3-devops/3.11-iac/) |
-| 6 | - Review toàn bộ nội dung đã viết trong tuần. <br> - Cải thiện phần giải thích và thêm context. <br> - Chuẩn bị danh sách tasks cho tuần kiểm thử. | 20/11/2026 | 20/11/2026 | |
+| 2 | - Bắt đầu viết phần 5.8 EKS Cluster trên Fargate. <br> - Nghiên cứu và tổng hợp kiến thức về EKS và Fargate. <br> - Vẽ diagrams minh họa kiến trúc EKS cluster. | 16/11/2026 | 16/11/2026 | [Getting Started with Amazon EKS](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.1-intro/) <br> [Infrastructure as Code with EKS Blueprints](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.2-blueprints/) |
+| 3 | - Viết phần 5.8.2: KMS key, EKS cluster, Fargate profiles. <br> - Thêm hướng dẫn tạo KMS key cho encryption. <br> - Hướng dẫn tạo EKS cluster với CloudFormation. | 17/11/2026 | 17/11/2026 | [Encryption with AWS KMS](https://cloudjourney.awsfcaj.com/3-security/3.7-kms/) <br> [Getting Started with Amazon EKS](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.1-intro/) |
+| 4 | - Viết phần 5.8.3: OIDC Provider và IRSA. <br> - Giải thích về IAM Roles for Service Accounts. <br> - Hướng dẫn cấu hình OIDC identity provider. | 18/11/2026 | 18/11/2026 | [Instance Profiling with IAM Roles](https://cloudjourney.awsfcaj.com/1-explore/1.7-iam-role/) <br> [Access Management with IAM](https://cloudjourney.awsfcaj.com/1-explore/1.4-iam/) |
+| 5 | - Thêm screenshots cho các bước trong phần 5.8. <br> - Test lại các bước hướng dẫn trên môi trường test. <br> - Sửa các lỗi và cải thiện nội dung. | 19/11/2026 | 19/11/2026 | [CI/CD for EKS Applications](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.3-cicd/) |
+| 6 | - Review và hoàn thiện phần 5.8 EKS Cluster. <br> - Chuẩn bị outline cho các phần tiếp theo (Post Deploy, Frontend). <br> - Trao đổi với team về tiến độ. | 20/11/2026 | 20/11/2026 | |
 
 ### Kết quả tuần 6:
 
 &emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Hướng dẫn triển khai EKS đã hoàn thành với các bước chi tiết và dễ hiểu.
+<br>&emsp;&emsp;○ Đã hoàn thành outline và diagrams cho phần EKS Cluster, nắm rõ kiến trúc cần triển khai.
 
 &emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ Phần hướng dẫn RDS rất chi tiết với các best practices về security và high availability.
+<br>&emsp;&emsp;○ Phần 5.8.2 về KMS key và EKS cluster đã hoàn thành với hướng dẫn chi tiết từng bước.
 
 &emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Messaging architecture được giải thích rõ ràng với diagrams minh họa message flow.
+<br>&emsp;&emsp;○ Phần 5.8.3 về OIDC và IRSA khá phức tạp nhưng đã giải thích được rõ ràng về vai trò của IAM Roles.
 
 &emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ Đã phát hiện và sửa nhiều chỗ không khớp giữa tài liệu và kiến trúc thực tế.
+<br>&emsp;&emsp;○ Testing phát hiện vài bước thiếu chi tiết, đã bổ sung thêm giải thích và screenshots.
 
 &emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ Nội dung Workshop đã phát triển đáng kể và sẵn sàng cho giai đoạn kiểm thử.
+<br>&emsp;&emsp;○ Phần 5.8 EKS Cluster đã hoàn thiện. Sẵn sàng chuyển sang viết các phần Post Deploy và Frontend.
