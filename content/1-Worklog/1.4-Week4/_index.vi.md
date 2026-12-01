@@ -8,32 +8,32 @@ pre: " <b> 1.4. </b> "
 
 ### Mục tiêu tuần 4:
 
-* Tiếp tục triển khai các CloudFormation Stack cho hệ thống.
-* Kiểm tra cấu hình và mối quan hệ giữa các tài nguyên AWS.
-* Xử lý lỗi trong quá trình triển khai.
-* Đảm bảo các stacks hoạt động ổn định và có thể tái tạo.
+* Xác định cấu trúc Workshop.
+* Viết hướng dẫn tổng quan và các bước chuẩn bị.
+* Biên soạn nội dung triển khai những thành phần AWS đầu tiên.
+* Tổ chức nội dung theo từng module rõ ràng và dễ theo dõi.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Triển khai CloudFormation stack cho RDS database instances. <br> - Cấu hình subnet groups và security groups cho databases. <br> - Test kết nối tới các RDS instances. | 02/11/2026 | 02/11/2026 | [Database Essentials with RDS](https://cloudjourney.awsfcaj.com/1-explore/1.10-rds/) <br> [Advanced PostgreSQL on AWS](https://cloudjourney.awsfcaj.com/9-analytics/9.5-advanced-postgres/) |
-| 3 | - Triển khai stack cho ElastiCache (Redis/Valkey). <br> - Cấu hình replication groups và parameter groups. <br> - Kiểm tra kết nối và performance của cache. | 03/11/2026 | 03/11/2026 | [In-Memory Caching with ElastiCache](https://cloudjourney.awsfcaj.com/1-explore/1.18-elasticache/) |
-| 4 | - Triển khai SNS topics và SQS queues. <br> - Cấu hình subscriptions và message filtering. <br> - Test message flow giữa các services. | 04/11/2026 | 04/11/2026 | [Messaging Systems with SQS and SNS](https://cloudjourney.awsfcaj.com/4-reliability/4.4-sqs-sns/) |
-| 5 | - Debug và xử lý các lỗi trong quá trình triển khai. <br> - Kiểm tra dependencies giữa các CloudFormation stacks. <br> - Tối ưu lại template để giảm thời gian deployment. | 05/11/2026 | 05/11/2026 | [CloudFormation Troubleshooting](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html) <br> [Systems Management with AWS Systems Manager](https://cloudjourney.awsfcaj.com/3-devops/3.6-ssm/) |
-| 6 | - Review toàn bộ các stacks đã triển khai. <br> - Viết tài liệu về dependencies và thứ tự triển khai. <br> - Test việc xóa và tạo lại toàn bộ infrastructure. | 06/11/2026 | 06/11/2026 | [Infrastructure as Code Workshop Series](https://cloudjourney.awsfcaj.com/3-devops/3.11-iac/) |
+| 2 | - Xác định cấu trúc tổng thể của Workshop. <br> - Phân chia các phần: giới thiệu, chuẩn bị, triển khai, dọn dẹp. <br> - Lập outline chi tiết cho từng phần. | 02/11/2026 | 02/11/2026 | [AWS Workshop Studio](https://workshops.aws/) <br> [AWS FCJ Workshops](https://cloudjourney.awsfcaj.com/) |
+| 3 | - Viết phần giới thiệu dự án RideNow. <br> - Viết tổng quan về kiến trúc hệ thống. <br> - Liệt kê các dịch vụ AWS sẽ sử dụng. | 03/11/2026 | 03/11/2026 | [Building Highly Available Web Applications](https://cloudjourney.awsfcaj.com/1-explore/1.23-ha-web/) |
+| 4 | - Viết hướng dẫn chuẩn bị: requirements, AWS account setup. <br> - Hướng dẫn cài đặt các công cụ cần thiết: AWS CLI, kubectl. <br> - Tạo checklist cho người học. | 04/11/2026 | 04/11/2026 | [Creating Your First AWS Account](https://cloudjourney.awsfcaj.com/1-explore/1.1-account/) <br> [Command Line Operations with AWS CLI](https://cloudjourney.awsfcaj.com/1-explore/1.17-cli/) |
+| 5 | - Bắt đầu viết hướng dẫn triển khai VPC và networking. <br> - Thêm screenshots và diagrams minh họa. <br> - Viết hướng dẫn tạo IAM roles và policies. | 05/11/2026 | 05/11/2026 | [Networking Essentials with VPC](https://cloudjourney.awsfcaj.com/1-explore/1.5-vpc/) <br> [Access Management with IAM](https://cloudjourney.awsfcaj.com/1-explore/1.4-iam/) |
+| 6 | - Review lại nội dung đã viết trong tuần. <br> - Chỉnh sửa và cải thiện phần giải thích. <br> - Chuẩn bị danh sách nội dung cho tuần tiếp theo. | 06/11/2026 | 06/11/2026 | |
 
 ### Kết quả tuần 4:
 
 &emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Các RDS instances đã được tạo thành công với cấu hình Multi-AZ và encryption enabled.
+<br>&emsp;&emsp;○ Đã xác định được cấu trúc Workshop rõ ràng với các module logic và dễ theo dõi.
 
 &emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ ElastiCache cluster hoạt động ổn định với replication để đảm bảo high availability.
+<br>&emsp;&emsp;○ Phần giới thiệu và tổng quan đã hoàn thành, giúp người đọc hiểu rõ về dự án.
 
 &emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Messaging infrastructure đã sẵn sàng, messages flow correctly giữa SNS và SQS.
+<br>&emsp;&emsp;○ Hướng dẫn chuẩn bị đã đầy đủ, người học có thể dễ dàng thiết lập môi trường.
 
 &emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ Đã xử lý được nhiều lỗi liên quan đến dependencies và IAM permissions giữa các stacks.
+<br>&emsp;&emsp;○ Các hướng dẫn triển khai đầu tiên đã được viết với screenshots minh họa chi tiết.
 
 &emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ Toàn bộ infrastructure có thể được tạo và xóa một cách tự động thông qua CloudFormation. Sẵn sàng bắt đầu xây dựng workshop.
+<br>&emsp;&emsp;○ Nội dung tuần 4 đã hoàn thiện và sẵn sàng cho việc phát triển thêm nội dung chi tiết hơn.
