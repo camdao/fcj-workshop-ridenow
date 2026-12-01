@@ -3,7 +3,7 @@ title : "Frontend: S3 và CloudFront"
 date : 2024-01-01
 weight : 10
 chapter : false
-pre : " <b> 5.10. </b> "
+pre : " <b> 5.9. </b> "
 ---
 
 Trang này xuất bản ứng dụng web. Trang tạo một bucket S3 riêng tư, một distribution CloudFront phục vụ website và chuyển `/api/*` cùng `/live*` tới load balancer, và một IAM role tùy chọn để GitHub Actions dùng khi xuất bản. Hãy làm trang này sau cùng, sau khi Ingress `ridenow` đã có địa chỉ ALB (5.8) và bảy workload đang chạy (5.9). Distribution cần địa chỉ ALB đó làm API origin.

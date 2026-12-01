@@ -3,7 +3,7 @@ title : "Tracing với X-Ray"
 date : 2024-01-01
 weight : 12
 chapter : false
-pre : " <b> 5.12. </b> "
+pre : " <b> 5.11. </b> "
 ---
 
 Trong phần này, chúng ta bật **distributed tracing** cho bảy service của RideNow bằng **OpenTelemetry** và **AWS X-Ray**. Sau đó, chúng ta học cách đọc trace trên AWS Console để tìm xem một request đi qua những service nào, chậm ở đâu và lỗi ở đâu.

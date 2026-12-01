@@ -3,7 +3,7 @@ title : "Tracing with X-Ray"
 date : 2024-01-01
 weight : 12
 chapter : false
-pre : " <b> 5.12. </b> "
+pre : " <b> 5.11. </b> "
 ---
 
 In this section, we enable **distributed tracing** for the seven RideNow services using **OpenTelemetry** and **AWS X-Ray**. Then we learn how to read traces in the AWS Console to find out which services a request passes through, where it is slow, and where it fails.

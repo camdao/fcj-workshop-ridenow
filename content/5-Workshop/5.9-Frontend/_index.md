@@ -3,7 +3,7 @@ title : "Frontend: S3 and CloudFront"
 date : 2024-01-01
 weight : 10
 chapter : false
-pre : " <b> 5.10. </b> "
+pre : " <b> 5.9. </b> "
 ---
 
 This page publishes the web application. The page creates a private S3 bucket, a CloudFront distribution that serves the website and forwards `/api/*` and `/live*` to the load balancer, and an optional IAM role for GitHub Actions to use when publishing. Do this page last, after the `ridenow` Ingress has an ALB address (5.8) and the seven workloads are running (5.9). The distribution needs that ALB address as the API origin.
