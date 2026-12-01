@@ -8,32 +8,32 @@ pre: " <b> 1.4. </b> "
 
 ### Mục tiêu tuần 4:
 
-* Đóng gói container cho mọi service và đẩy image lên registry.
-* Thiết kế mạng và quyền trên AWS làm nền cho mọi thứ còn lại.
-* Bắt đầu chuyển các thao tác trên console thành template CloudFormation.
-* Tiếp tục hỗ trợ các bạn hoàn thiện service.
+* Tiếp tục triển khai các CloudFormation Stack cho hệ thống.
+* Kiểm tra cấu hình và mối quan hệ giữa các tài nguyên AWS.
+* Xử lý lỗi trong quá trình triển khai.
+* Đảm bảo các stacks hoạt động ổn định và có thể tái tạo.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Cùng các bạn xem lại từng Dockerfile để image gọn nhẹ và chạy bằng user thường. <br> - Build cả bảy image ở máy local. | 02/11/2026 | 02/11/2026 | [Dockerfile best practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/) |
-| 3 | - Thiết kế mạng: một VPC, hai public subnet và hai private subnet trên hai Availability Zone, mỗi zone một NAT gateway. <br> - Viết rule security group cho cluster và database. | 03/11/2026 | 03/11/2026 | [VPC and subnets](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html) |
-| 4 | - Viết các template CloudFormation đầu tiên: mạng và IAM role cho cluster. <br> - Triển khai trên tài khoản thật và sửa lỗi. | 04/11/2026 | 04/11/2026 | [CloudFormation User Guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) |
-| 5 | - Viết template ECR gồm bảy repository, quét khi push và lifecycle rule. <br> - Đẩy các image đầu tiên. | 05/11/2026 | 05/11/2026 | [Amazon ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html) |
-| 6 | - Thống nhất quy tắc đặt tên để mọi tài nguyên đều có dạng `ridenow-prod-...`. <br> - Họp tiến độ hằng tuần với mentor và cập nhật kế hoạch. | 06/11/2026 | 06/11/2026 | |
+| 2 | - Triển khai CloudFormation stack cho RDS database instances. <br> - Cấu hình subnet groups và security groups cho databases. <br> - Test kết nối tới các RDS instances. | 02/11/2026 | 02/11/2026 | [Database Essentials with RDS](https://cloudjourney.awsfcaj.com/1-explore/1.10-rds/) <br> [Advanced PostgreSQL on AWS](https://cloudjourney.awsfcaj.com/9-analytics/9.5-advanced-postgres/) |
+| 3 | - Triển khai stack cho ElastiCache (Redis/Valkey). <br> - Cấu hình replication groups và parameter groups. <br> - Kiểm tra kết nối và performance của cache. | 03/11/2026 | 03/11/2026 | [In-Memory Caching with ElastiCache](https://cloudjourney.awsfcaj.com/1-explore/1.18-elasticache/) |
+| 4 | - Triển khai SNS topics và SQS queues. <br> - Cấu hình subscriptions và message filtering. <br> - Test message flow giữa các services. | 04/11/2026 | 04/11/2026 | [Messaging Systems with SQS and SNS](https://cloudjourney.awsfcaj.com/4-reliability/4.4-sqs-sns/) |
+| 5 | - Debug và xử lý các lỗi trong quá trình triển khai. <br> - Kiểm tra dependencies giữa các CloudFormation stacks. <br> - Tối ưu lại template để giảm thời gian deployment. | 05/11/2026 | 05/11/2026 | [CloudFormation Troubleshooting](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html) <br> [Systems Management with AWS Systems Manager](https://cloudjourney.awsfcaj.com/3-devops/3.6-ssm/) |
+| 6 | - Review toàn bộ các stacks đã triển khai. <br> - Viết tài liệu về dependencies và thứ tự triển khai. <br> - Test việc xóa và tạo lại toàn bộ infrastructure. | 06/11/2026 | 06/11/2026 | [Infrastructure as Code Workshop Series](https://cloudjourney.awsfcaj.com/3-devops/3.11-iac/) |
 
 ### Kết quả tuần 4:
 
 &emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Build xong bảy image. Hai image nặng hơn một gigabyte nên cả nhóm cắt bớt.
+<br>&emsp;&emsp;○ Các RDS instances đã được tạo thành công với cấu hình Multi-AZ và encryption enabled.
 
 &emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ Thiết kế mạng xong. Mình đã đánh giá thấp chi phí NAT gateway mỗi giờ, nên ghi nó vào phần ghi chú ngân sách.
+<br>&emsp;&emsp;○ ElastiCache cluster hoạt động ổn định với replication để đảm bảo high availability.
 
 &emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Template đầu tiên lỗi ba lần vì thiếu dependency và sai ARN của policy. Từ đó mình đọc CloudFormation events trước khi đoán mò.
+<br>&emsp;&emsp;○ Messaging infrastructure đã sẵn sàng, messages flow correctly giữa SNS và SQS.
 
 &emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ Image đã nằm trong ECR và có tag.
+<br>&emsp;&emsp;○ Đã xử lý được nhiều lỗi liên quan đến dependencies và IAM permissions giữa các stacks.
 
 &emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ Một quy tắc đặt tên giúp tránh rất nhiều nhầm lẫn về sau, khi các trang workshop phải gọi tên từng tài nguyên.
+<br>&emsp;&emsp;○ Toàn bộ infrastructure có thể được tạo và xóa một cách tự động thông qua CloudFormation. Sẵn sàng bắt đầu xây dựng workshop.

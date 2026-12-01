@@ -8,31 +8,32 @@ pre: " <b> 1.6. </b> "
 
 ### Mục tiêu tuần 6:
 
-* Tạo cluster EKS trên Fargate và chuẩn bị sẵn sàng nhận traffic thật.
-* Chỉ cấp cho mỗi workload đúng những quyền nó cần.
-* Triển khai bảy service và public ra ngoài qua một load balancer.
+* Viết nội dung Workshop phần EKS Cluster trên Fargate (5.8).
+* Hướng dẫn tạo KMS key, EKS cluster và Fargate profiles.
+* Viết hướng dẫn cấu hình OIDC Provider và IAM Roles for Service Accounts.
+* Thêm screenshots và giải thích chi tiết các bước triển khai.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Tạo cluster, KMS key để mã hóa secret và ba Fargate profile. <br> - Kết nối tới cluster và kiểm tra những gì chạy mặc định. | 16/11/2026 | 16/11/2026 | [Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html) |
-| 3 | - Patch dịch vụ DNS nội bộ của cluster để chạy trên Fargate. <br> - Tạo nhà cung cấp danh tính OIDC của IAM và IAM role cho service account trong namespace ridenow. | 17/11/2026 | 17/11/2026 | [IAM roles for service accounts](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) |
-| 4 | - Cài controller để tạo Application Load Balancer từ cluster. <br> - Cài operator để đồng bộ giá trị từ Secrets Manager vào cluster. <br> - Mở rule security group cho cổng database 5432 và cổng cache 6379. | 18/11/2026 | 18/11/2026 | [Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html) |
-| 5 | - Triển khai bảy service bằng manifest và kiểm tra pod. <br> - Sửa các pod bị Pending hoặc crash. | 19/11/2026 | 19/11/2026 | |
-| 6 | - Tạo Ingress, chờ ALB và chạy API test qua nó. <br> - Ghi lại mọi lệnh đã chạy được, theo đúng thứ tự. | 20/11/2026 | 20/11/2026 | |
+| 2 | - Bắt đầu viết phần 5.8 EKS Cluster trên Fargate. <br> - Nghiên cứu và tổng hợp kiến thức về EKS và Fargate. <br> - Vẽ diagrams minh họa kiến trúc EKS cluster. | 16/11/2026 | 16/11/2026 | [Getting Started with Amazon EKS](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.1-intro/) <br> [Infrastructure as Code with EKS Blueprints](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.2-blueprints/) |
+| 3 | - Viết phần 5.8.2: KMS key, EKS cluster, Fargate profiles. <br> - Thêm hướng dẫn tạo KMS key cho encryption. <br> - Hướng dẫn tạo EKS cluster với CloudFormation. | 17/11/2026 | 17/11/2026 | [Encryption with AWS KMS](https://cloudjourney.awsfcaj.com/3-security/3.7-kms/) <br> [Getting Started with Amazon EKS](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.1-intro/) |
+| 4 | - Viết phần 5.8.3: OIDC Provider và IRSA. <br> - Giải thích về IAM Roles for Service Accounts. <br> - Hướng dẫn cấu hình OIDC identity provider. | 18/11/2026 | 18/11/2026 | [Instance Profiling with IAM Roles](https://cloudjourney.awsfcaj.com/1-explore/1.7-iam-role/) <br> [Access Management with IAM](https://cloudjourney.awsfcaj.com/1-explore/1.4-iam/) |
+| 5 | - Thêm screenshots cho các bước trong phần 5.8. <br> - Test lại các bước hướng dẫn trên môi trường test. <br> - Sửa các lỗi và cải thiện nội dung. | 19/11/2026 | 19/11/2026 | [CI/CD for EKS Applications](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.3-cicd/) |
+| 6 | - Review và hoàn thiện phần 5.8 EKS Cluster. <br> - Chuẩn bị outline cho các phần tiếp theo (Post Deploy, Frontend). <br> - Trao đổi với team về tiến độ. | 20/11/2026 | 20/11/2026 | |
 
 ### Kết quả tuần 6:
 
 &emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Tạo xong cluster. Control plane mất khoảng mười phút và mình ngồi nhìn màn hình gần hết thời gian đó.
+<br>&emsp;&emsp;○ Đã hoàn thành outline và diagrams cho phần EKS Cluster, nắm rõ kiến trúc cần triển khai.
 
 &emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ Dịch vụ DNS nội bộ của cluster cứ Pending cho tới khi mình patch cho Fargate. Mình mất nửa ngày mới tìm ra.
+<br>&emsp;&emsp;○ Phần 5.8.2 về KMS key và EKS cluster đã hoàn thành với hướng dẫn chi tiết từng bước.
 
 &emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Load balancer controller và secrets operator đã chạy. Mình học được rằng IAM role phải tồn tại trước khi cài các operator.
+<br>&emsp;&emsp;○ Phần 5.8.3 về OIDC và IRSA khá phức tạp nhưng đã giải thích được rõ ràng về vai trò của IAM Roles.
 
 &emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ Ban đầu pod không đọc được secret của database. Nguyên nhân là thiếu một rule security group và sai tên service account.
+<br>&emsp;&emsp;○ Testing phát hiện vài bước thiếu chi tiết, đã bổ sung thêm giải thích và screenshots.
 
 &emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ API test chạy qua ALB thành công. Mình mừng, rồi lập tức nghĩ đến hóa đơn và viết ghi chú dọn dẹp.
+<br>&emsp;&emsp;○ Phần 5.8 EKS Cluster đã hoàn thiện. Sẵn sàng chuyển sang viết các phần Post Deploy và Frontend.

@@ -8,31 +8,32 @@ pre: " <b> 1.7. </b> "
 
 ### Mục tiêu tuần 7:
 
-* Host frontend trên S3 và CloudFront và thiết lập cách triển khai nó.
-* Làm cho môi trường dễ xóa và dựng lại.
-* Biến những gì đã dựng thành các guide từng bước trên console và giao phần cho cả nhóm.
+* Viết nội dung Workshop phần Post Deploy (5.9).
+* Viết phần Frontend với S3 và CloudFront (5.10).
+* Viết phần Giám sát với CloudWatch (5.11).
+* Test và sửa lỗi các phần đã viết.
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Tạo S3 bucket riêng tư, origin access control và CloudFront distribution. <br> - Định tuyến `/api/*` và `/live*` tới load balancer. | 23/11/2026 | 23/11/2026 | [Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html) |
-| 3 | - Thiết lập quy trình publish với nhà cung cấp danh tính OIDC của IAM và trust policy giới hạn ở môi trường prod. <br> - Cấu hình role để publish không cần access key. <br> - Thử publish và rollback. | 24/11/2026 | 24/11/2026 | [IAM OIDC identity providers](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html) |
-| 4 | - Viết thứ tự xóa tài nguyên và thử trên một môi trường đầy đủ. <br> - Dựng lại toàn bộ từ đầu để chứng minh các bước lặp lại được. | 25/11/2026 | 25/11/2026 | |
-| 5 | - Viết tám guide trên console, mỗi tầng một guide, từ các template CloudFormation của mình. <br> - Giao guide: Nhi lo IAM, network và ECR, Hào lo data, Thuận lo messaging, Đào lo EKS cluster và add-ons. | 26/11/2026 | 26/11/2026 | [AWS CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) |
-| 6 | - Viết script kiểm tra guide để lỗi lộ ra sớm. <br> - Trả lời những câu hỏi đầu tiên của các bạn khi bắt đầu viết trang của mình. | 27/11/2026 | 27/11/2026 | |
+| 2 | - Viết phần 5.9: Post Deploy - Add-on cho Cluster. <br> - Hướng dẫn cài đặt AWS Load Balancer Controller. <br> - Hướng dẫn cài đặt External Secrets Operator. | 23/11/2026 | 23/11/2026 | [CI/CD for EKS Applications](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.3-cicd/) <br> [Credentials Management with Secrets Manager](https://cloudjourney.awsfcaj.com/3-security/3.9-secrets-manager/) |
+| 3 | - Viết phần triển khai Secrets và Workload trong 5.9. <br> - Hướng dẫn tạo Kubernetes secrets từ AWS Secrets Manager. <br> - Hướng dẫn deploy các microservices lên EKS. | 24/11/2026 | 24/11/2026 | [Infrastructure as Code with CloudFormation](https://cloudjourney.awsfcaj.com/3-devops/3.9-cloudformation/) <br> [Getting Started with Amazon EKS](https://cloudjourney.awsfcaj.com/8-containers/8.3-eks/8.3.1-intro/) |
+| 4 | - Viết phần 5.10: Frontend với S3 và CloudFront. <br> - Hướng dẫn tạo S3 bucket và cấu hình static website hosting. <br> - Hướng dẫn tạo CloudFront distribution. | 25/11/2026 | 25/11/2026 | [Static Website Hosting with S3](https://cloudjourney.awsfcaj.com/1-explore/1.9-s3/) <br> [Content Delivery with CloudFront](https://cloudjourney.awsfcaj.com/1-explore/1.20-cloudfront/) |
+| 5 | - Viết phần 5.11: Giám sát với CloudWatch. <br> - Hướng dẫn cấu hình CloudWatch Logs cho EKS. <br> - Hướng dẫn tạo CloudWatch Alarms và Dashboard. | 26/11/2026 | 26/11/2026 | [Monitoring with CloudWatch](https://cloudjourney.awsfcaj.com/1-explore/1.14-cloudwatch/) <br> [Advanced Monitoring with CloudWatch](https://cloudjourney.awsfcaj.com/3-devops/3.2-cloudwatch-advanced/) |
+| 6 | - Test toàn bộ các phần đã viết (5.9, 5.10, 5.11). <br> - Sửa lỗi và cải thiện nội dung dựa trên kết quả test. <br> - Thêm screenshots và troubleshooting tips. | 27/11/2026 | 27/11/2026 | [CloudWatch Advanced Workshop](https://cloudjourney.awsfcaj.com/3-devops/3.3-cloudwatch-workshop/) |
 
 ### Kết quả tuần 7:
 
 &emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Site mở được qua CloudFront ngay lần đầu sau khi mình sửa origin path.
+<br>&emsp;&emsp;○ Phần 5.9 về add-ons khá phức tạp, đặc biệt là External Secrets Operator, nhưng đã viết chi tiết từng bước.
 
 &emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ Quy trình publish xác thực với nhà cung cấp danh tính OIDC của IAM và assume role giới hạn ở môi trường prod. Không cần key. Mình thích cảm giác gọn gàng đó.
+<br>&emsp;&emsp;○ Việc deploy workload lên EKS cần nhiều bước, đã document kỹ về service accounts và secrets.
 
 &emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Lần xóa đầu tiên còn sót một load balancer nên không xóa được VPC. Mình sửa thứ tự và ghi chú in đậm.
+<br>&emsp;&emsp;○ Phần 5.10 về S3 và CloudFront tương đối đơn giản, đã hoàn thành với screenshots đầy đủ.
 
 &emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ Ai cũng có phần guide rõ ràng. Chia theo tầng giúp dễ nói ai sở hữu phần nào.
+<br>&emsp;&emsp;○ Phần 5.11 CloudWatch là phần yêu thích - viết về logs, alarms và dashboard giúp giám sát hệ thống.
 
 &emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ Script đã bắt được vài tên bị thiếu trong các bản nháp đầu.
+<br>&emsp;&emsp;○ Testing phát hiện vài lỗi nhỏ trong các bước, đã fix và bổ sung troubleshooting tips. Các phần 5.9, 5.10, 5.11 đã hoàn thiện.
